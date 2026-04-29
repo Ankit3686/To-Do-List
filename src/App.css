@@ -1,0 +1,552 @@
+/* ===== GOOGLE FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5ed, #2193b0);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+/* ===== BACKGROUND ANIMATION ===== */
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    width: 420px;
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    color: #fff;
+}
+
+/* ===== TITLE ===== */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* ===== INPUT BOX ===== */
+.input-box {
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+.input-box input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.input-box input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-box button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff7a18, #ffb347);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.input-box button:hover {
+    transform: scale(1.1);
+}
+
+.todo-input-container {
+    margin-bottom: 20px;
+}
+
+.input-box {
+    display: flex;
+    gap: 8px;
+    position: relative;
+}
+
+.input-box input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+.add-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #6366f1;
+    color: white;
+    cursor: pointer;
+}
+
+.clear-btn {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: red;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.error {
+    color: #ff4b5c;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+
+
+/* ===== TASK LIST ===== */
+.task-list {
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+.task-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+}
+
+/* ===== TASK ITEM ===== */
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    transition: 0.3s;
+    animation: fadeIn 0.4s ease;
+}
+
+.task:hover {
+    transform: translateY(-4px) scale(1.02);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== LEFT SIDE ===== */
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===== CUSTOM CHECKBOX ===== */
+.task input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 2px solid white;
+    cursor: pointer;
+    position: relative;
+}
+
+.task input[type="checkbox"]:checked {
+    background: #00ffcc;
+    border: none;
+}
+
+.task input[type="checkbox"]:checked::after {
+    content: "✔";
+    position: absolute;
+    font-size: 12px;
+    color: black;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* ===== TASK TEXT ===== */
+.task span {
+    font-size: 14px;
+}
+
+.task.completed span {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.actions button {
+    border: none;
+    padding: 6px 10px;
+    margin-left: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+}
+
+.actions button:hover {
+    transform: scale(1.2);
+}
+
+
+
+.filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.filters button {
+    flex: 1;
+    margin: 0 3px;
+    padding: 6px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    transition: 0.3s;
+}
+
+.filters button:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.empty {
+    text-align: center;
+    opacity: 0.7;
+    margin-top: 20px;
+}
+
+/* Edit input */
+.task input[type="text"] {
+    padding: 5px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== AUTH CONTAINER ===== */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== AUTH BOX (GLASS + DEPTH) ===== */
+.auth-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+    color: white;
+    text-align: center;
+
+    animation: fadeInUp 0.6s ease;
+    transition: 0.3s;
+}
+
+.auth-box:hover {
+    transform: translateY(-3px) scale(1.01);
+}
+
+/* ===== TITLE ===== */
+.auth-box h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ===== INPUT FIELD ===== */
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 14px;
+
+    border-radius: 12px;
+    border: none;
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.18);
+    color: white;
+
+    transition: 0.3s;
+}
+
+/* Input focus glow */
+.auth-box input:focus {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 0 2px rgba(0, 198, 255, 0.5);
+}
+
+/* Placeholder */
+.auth-box input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== BUTTON ===== */
+.auth-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.auth-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+}
+
+/* Click effect */
+.auth-btn:active {
+    transform: scale(0.96);
+}
+
+/* ===== HELPER TEXT ===== */
+.auth-box p {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 12px;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn {
+    margin-bottom: 15px;
+    padding: 8px 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+}
+
+/* ===== WELCOME TEXT ===== */
+.welcome {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    opacity: 0.85;
+    letter-spacing: 0.3px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* 📱 Mobile (small devices) */
+@media (max-width: 480px) {
+
+
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+
+    /* Input */
+    .input-box {
+        flex-direction: column;
+    }
+
+    .input-box input {
+        width: 100%;
+    }
+
+    .input-box button {
+        width: 100%;
+    }
+
+    /* Task */
+    .task {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .task-left {
+        width: 100%;
+    }
+
+    .actions {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .actions button {
+        flex: 1;
+        margin: 0 3px;
+    }
+
+    /* Filters */
+    .filters {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .filters button {
+        width: 100%;
+    }
+
+    .auth-box {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .auth-box h2 {
+        font-size: 18px;
+    }
+
+    .auth-btn {
+        padding: 10px;
+    }
+}
+
+
+
+
+/* 📲 Tablet */
+@media (max-width: 768px) {
+
+    .container {
+        width: 85%;
+    }
+
+    .task {
+        padding: 10px;
+    }
+
+    .input-box input {
+        padding: 10px;
+    }
+
+}
+
+
+/* 💻 Large Screens */
+@media (min-width: 1024px) {
+
+    .container {
+        width: 450px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+}
